@@ -1,0 +1,57 @@
+name: ParkingE2E
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  # 1. 核心升级：将 Python 升级到 3.9，以满足 timm/puccinialin 的要求
+  - python=3.9
+  
+  # 2. 核心框架：保留版本号，但删除了所有限定 Python 3.7 的 "py37xxx" 后缀
+  - pytorch=1.13.1
+  - torchvision=0.14.1
+  - torchaudio=0.13.1
+  - pytorch-cuda=11.7
+  
+  # 3. CUDA 依赖：保留原有的 CUDA 11.7 相关设定，去掉冗余的后缀
+  - cuda-cudart=11.7.99
+  - cuda-cupti=11.7.101
+  - cuda-libraries=11.7.1
+  - cuda-nvrtc=11.7.99
+  - cuda-nvtx=11.7.91
+  - cuda-runtime=11.7.1
+  
+  # 4. 基础依赖：保留核心版本，放开构建限制
+  - cryptography=38.0.2
+  - empy=3.3.4
+  - gnutls=3.7.9
+  - numpy=1.21.5
+  - pillow=9.4.0
+  - typing_extensions=4.3.0
+  - urllib3=1.26.14
+  
+  # 5. 构建工具：完全松绑，不锁定版本，让 Conda/Pip 自动匹配最适合 Python 3.9 的版本
+  - pip
+  - setuptools
+  - wheel
+  
+  # 6. Pip 依赖：保持原样（此时 timm==0.9.7 将能顺利找到 Python 3.9 并安装成功）
+  - pip:
+      - click==8.1.7
+      - efficientnet-pytorch==0.7.1
+      - gnupg
+      - loguru==0.7.0
+      - opencv-python==4.8.0.76
+      - pycryptodomex
+      - pyquaternion==0.9.9
+      - pytorch-lightning==1.5.0
+      - pyyaml==6.0.1
+      - tensorboard==2.11.2
+      - tensorboard-data-server==0.6.1
+      - tensorboard-plugin-wit==1.8.1
+      - timm==0.9.7
+      - tqdm==4.66.1
+      - shapely==2.0.5
+      - scipy==1.7.3
+      - rospkg==1.5.0
